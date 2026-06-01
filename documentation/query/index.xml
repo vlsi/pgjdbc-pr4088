@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Query on pgJDBC</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/</link><description>Recent content in Query on pgJDBC</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 19 Jun 2022 22:46:55 +0530</lastBuildDate><atom:link href="https://vlsi.github.io/pgjdbc-pr4088/documentation/query/index.xml" rel="self" type="application/rss+xml"/><item><title>Calling Stored Functions and Procedures</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/stored-procedures/</link><pubDate>Sun, 19 Jun 2022 22:46:55 +0530</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/stored-procedures/</guid><description>&lt;p&gt;PostgreSQL® supports two types of stored objects, functions that can return a result value and - starting from v11 - procedures
+that can perform transaction control. Both types of stored objects are invoked using &lt;code&gt;CallableStatement&lt;/code&gt; and the standard
+JDBC escape call syntax &lt;code&gt;{call storedobject(?)}&lt;/code&gt; . The &lt;code&gt;escapeSyntaxCallMode&lt;/code&gt; connection property controls how the driver
+transforms the call syntax to invoke functions or procedures.&lt;/p&gt;
+&lt;p&gt;The default mode, &lt;code&gt;select&lt;/code&gt; , supports backwards compatibility for existing applications and supports function invocation
+only. This is required to invoke a function returning void.&lt;/p&gt;</description></item><item><title>JDBC escapes</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/jdbc-escapes/</link><pubDate>Sun, 19 Jun 2022 22:46:55 +0530</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/jdbc-escapes/</guid><description>&lt;p&gt;The JDBC specification (like the ODBC specification) acknowledges the fact that some vendor specific SQL may be required
+for certain RDBMS features. To aid developers in writing portable JDBC applications across multiple database products,
+a special escape syntax is used to specify the generic commands the developer wants to be run. The JDBC driver translates
+these escape sequences into native syntax for its specific database. For more information consult the
+&lt;a href="http://docs.oracle.com/javadb/10.10.1.2/ref/rrefjdbc1020262.html"&gt;Java DB Technical Documentation&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>Getting results based on a cursor</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/fetch-size/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/fetch-size/</guid><description>&lt;p&gt;By default, the driver collects all the results for the query at once. This can be inconvenient for large data sets so
+the JDBC driver provides a means of basing a &lt;code&gt;ResultSet&lt;/code&gt; on a database cursor and only fetching a small number of rows.&lt;/p&gt;
+&lt;p&gt;A small number of rows are cached on the client side of the connection and when exhausted the next block of rows is
+retrieved by repositioning the cursor.&lt;/p&gt;</description></item><item><title>Server Prepared Statements</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/prepared-statements/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/prepared-statements/</guid><description>&lt;h3 id="motivation" class="self-link"&gt;Motivation &lt;a class="header-link" href="#motivation"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The PostgreSQL® server allows clients to compile sql statements that are expected to be reused to avoid the overhead of parsing and planning the statement for every execution. This functionality is available at the SQL level via PREPARE and EXECUTE beginning with server version 7.3, and at the protocol level beginning with server version 7.4, but as Java developers we really just want to use the standard &lt;code&gt;PreparedStatement&lt;/code&gt; interface.&lt;/p&gt;</description></item><item><title>Using the Statement or PreparedStatement Interface</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/basics/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/query/basics/</guid><description>&lt;p&gt;Any time you want to issue SQL statements to the database, you require a &lt;code&gt;Statement&lt;/code&gt; or &lt;code&gt;PreparedStatement&lt;/code&gt; instance. Once you have a &lt;code&gt;Statement&lt;/code&gt; or &lt;code&gt;PreparedStatement&lt;/code&gt; , you can use issue a query. This will return a &lt;code&gt;ResultSet&lt;/code&gt; instance, which contains the entire result (see the section called &lt;a href="https://vlsi.github.io/pgjdbc-pr4088/documentation/query/#getting-results-based-on-a-cursor"&gt;Getting results based on a cursor&lt;/a&gt;
+ here for how to alter this behaviour). &lt;a href="https://vlsi.github.io/pgjdbc-pr4088/documentation/query/#example51processing-a-simple-query-in-jdbc"&gt;Example 5.1, “Processing a Simple Query in JDBC”&lt;/a&gt;
+ illustrates this process.&lt;/p&gt;
+&lt;h5 id="example51processing-a-simple-query-in-jdbc" class="self-link"&gt;Example 5.1. Processing a Simple Query in JDBC &lt;a class="header-link" href="#example51processing-a-simple-query-in-jdbc"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h5&gt;&lt;p&gt;This example will issue a simple query and print out the first column of each row using a &lt;code&gt;Statement&lt;/code&gt; .&lt;/p&gt;</description></item></channel></rss>

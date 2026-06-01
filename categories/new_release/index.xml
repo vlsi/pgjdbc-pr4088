@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>New_release on pgJDBC</title><link>https://vlsi.github.io/pgjdbc-pr4088/categories/new_release/</link><description>Recent content in New_release on pgJDBC</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Tue, 27 May 2025 05:00:00 -0500</lastBuildDate><atom:link href="https://vlsi.github.io/pgjdbc-pr4088/categories/new_release/index.xml" rel="self" type="application/rss+xml"/><item><title>PostgreSQL JDBC Driver 42.7.6 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2025-05-28-42.7.6-release/</link><pubDate>Tue, 27 May 2025 05:00:00 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2025-05-28-42.7.6-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h4 id="features" class="self-link"&gt;Features &lt;a class="header-link" href="#features"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h4&gt;&lt;ul&gt;
+&lt;li&gt;fix: Enhanced DatabaseMetadata.getIndexInfo() method, added index comment as REMARKS property &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3513"&gt;PR #3513&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="performance-improvements" class="self-link"&gt;Performance Improvements &lt;a class="header-link" href="#performance-improvements"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;performance: Improve ResultSetMetadata.fetchFieldMetaData by using IN row values instead of UNION ALL for improved query performance (later reverted) &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3510"&gt;PR #3510&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;feat:Use a single simple query for all startup parameters, so groupStartupParameters is no longer needed &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3613"&gt;PR #3613&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="bug-fixes" class="self-link"&gt;Bug Fixes &lt;a class="header-link" href="#bug-fixes"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h2&gt;&lt;h3 id="protocol--connection-handling" class="self-link"&gt;Protocol &amp;amp; Connection Handling &lt;a class="header-link" href="#protocol--connection-handling"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: Send extra_float_digits=3 for PostgreSQL 12+ as well &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3491"&gt;PR #3491&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Fixed handling of protocol 3.2 and wider cancel keys &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3592"&gt;PR #3592&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Made PgConnection#abort compatible with Java 24 &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3582"&gt;PR #3582&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Fixed ArrayIndexOutOfBounds when writing big objects into GSS enabled connections &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3500"&gt;PR #3500&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Added back application name setting &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3509"&gt;PR #3509&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="metadata--catalog-handling" class="self-link"&gt;Metadata &amp;amp; Catalog Handling &lt;a class="header-link" href="#metadata--catalog-handling"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: Set column name explicitly when using current_database() in queries &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3526"&gt;PR #3526&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Use query to find the current catalog instead of relying on the database in the connection URL &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3565"&gt;pull #3565&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Refactored empty resultset to use empty result set if the catalog is not correct &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3588"&gt;PR #3588&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="api-improvements" class="self-link"&gt;API Improvements &lt;a class="header-link" href="#api-improvements"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: Undeprecated Fastpath API and fixed deprecation warnings &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3493"&gt;PR #3493&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Undeprecated sslfactoryarg &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3496"&gt;PR #3496&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Added PgMessageType and used static variables for protocol literals &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3609"&gt;PR #3609&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Add the ability to turn off automatic LSN flush &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3403"&gt;PR #3403&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: isValid incorrectly called execute, instead of executeWithFlags &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3631"&gt;PR #3631&lt;/a&gt;
+. Fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3630"&gt;Issue #3630&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: EOFException on PreparedStatement#toString with unset bytea parameter since 42.7.4 &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/0a88ea425e86dce691a96d6aa7023c20ac887b98"&gt;Commit 0a88ea4&lt;/a&gt;
+. Fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3365"&gt;Issue #3365&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="infrastructure--build-improvements" class="self-link"&gt;Infrastructure &amp;amp; Build Improvements &lt;a class="header-link" href="#infrastructure--build-improvements"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h2&gt;&lt;h3 id="java-support" class="self-link"&gt;Java Support &lt;a class="header-link" href="#java-support"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;update: Updated to use Java 21 for building pgjdbc by default &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3612"&gt;PR #3612&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;update: Updated Java 21 as the build dependency for copr &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3607"&gt;PR #3607&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;update: Updated latest JDK to version 24 &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3580"&gt;PR #3580&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;update: Applied the latest byte-buddy version for tests to support the latest Java versions &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3583"&gt;PR #3583&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="testing--quality" class="self-link"&gt;Testing &amp;amp; Quality &lt;a class="header-link" href="#testing--quality"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;test: Added ErrorProne verification to detect bugs earlier &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3493"&gt;PR #3493&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Simplified TestUtil.openDB, added tests with various assumeMinServerVersion values &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3614"&gt;PR #3624&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Updated to use PostgreSQL 17 rather than 17rc1 for CI tests &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3501"&gt;PR #3501&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Removed stale logging message from SslTest &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3584"&gt;PR #3584&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Added CI executions with adaptive_fetch=true by default for performance testing &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3615"&gt;PR #3615&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Added tests with reWriteBatchedInserts=true &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3616"&gt;PR #3616&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="code-quality" class="self-link"&gt;Code Quality &lt;a class="header-link" href="#code-quality"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;doc: Fixed javadoc warnings &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3493"&gt;PR #3493&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Added missing @Override annotations &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/4f986ff8"&gt;commit #4f986ff8&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Fixed empty catch block warnings &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/840fdab9"&gt;commit #840fdab9&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Fixed unused variables &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/2d3b00c2"&gt;commit #2d3b00c2&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;refactor: Made private methods that do not use instance fields static &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/ddb71441"&gt;commit #ddb71441&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Fixed .equals when comparing offsetDateTime with OffsetDateTime.MIN and OffsetDateTime.MAX &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/2bf410af"&gt;commit #2bf410af&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;refactor: Factored out duplicated .getBytes() when converting date/time to Date/Time/Timestamp &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/882b97f9"&gt;commit #882b97f9&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="dependency-updates" class="self-link"&gt;Dependency Updates &lt;a class="header-link" href="#dependency-updates"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Updated numerous dependencies including:&lt;/li&gt;
+&lt;li&gt;Gradle to 8.14&lt;/li&gt;
+&lt;li&gt;Checkerframework to v3.49.3&lt;/li&gt;
+&lt;li&gt;JUnit to v5.12.2&lt;/li&gt;
+&lt;li&gt;Spotbugs to v4.9.3&lt;/li&gt;
+&lt;li&gt;Checkstyle to v10.23.1&lt;/li&gt;
+&lt;li&gt;Hamcrest to v3&lt;/li&gt;
+&lt;li&gt;Error Prone Core to v2.38.0&lt;/li&gt;
+&lt;li&gt;Byte Buddy to v1.17.5&lt;/li&gt;
+&lt;li&gt;JaCoCo to v0.8.13&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="documentation" class="self-link"&gt;Documentation &lt;a class="header-link" href="#documentation"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;docs: Corrected location for 42.2.29 changelogs &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/bb276568"&gt;commit #bb276568&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: Fixed naming of release note &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/032d0e22"&gt;commit #032d0e22&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="removed" class="self-link"&gt;Removed &lt;a class="header-link" href="#removed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;chore: Removed unused Travis CI configuration &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3498"&gt;PR #3498&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Excluded Oracle Java 17 from CI tests &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3499"&gt;PR #3499&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Removed workaround which was needed for an old checkstyle &lt;a href="https://github.com/pgjdbc/pgjdbc/commit/4500ea04"&gt;commit #4500ea04&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Commits by author&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.7.5 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2025-01-14-42.7.5-release/</link><pubDate>Tue, 14 Jan 2025 08:00:00 -0400</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2025-01-14-42.7.5-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="added" class="self-link"&gt;Added &lt;a class="header-link" href="#added"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;ci: Test with Java 23 &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3381"&gt;PR #3381&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;regression: revert change in fc60537 &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3476"&gt;PR #3476&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: PgDatabaseMetaData implementation of catalog as param and return value &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3390"&gt;PR #3390&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Support default GSS credentials in the Java Postgres client &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3451"&gt;PR #3451&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: return only the transactions accessible by the current_user in XAResource.recover &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3450"&gt;PR #3450&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;feat: don&amp;rsquo;t force send extra_float_digits for PostgreSQL &amp;gt;= 12 fix &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3432"&gt;Issue #3432&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3446"&gt;PR #3446&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: exclude &amp;ldquo;include columns&amp;rdquo; from the list of primary keys &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3434"&gt;PR #3434&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;perf: Enhance the meta query performance by specifying the oid. &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3427"&gt;PR #3427&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;feat: support getObject(int, byte[].class) for bytea &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3274"&gt;PR #3274&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: document infinity and some minor edits &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3407"&gt;PR #3407&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Added way to check for major server version, fixed check for RULE &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3402"&gt;PR #3402&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: fixed remaining paragraphs &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3398"&gt;PR #3398&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: fixed paragraphs in javadoc comments &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3397"&gt;PR #3397&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Reuse buffers and reduce allocations in GSSInputStream addresses &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3251"&gt;Issue #3251&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3255"&gt;PR #3255&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Update Gradle to 8.10.2 &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3388"&gt;PR #3388&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: getSchemas() &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3386"&gt;PR #3386&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Update rpm postgresql-jdbc.spec.tpl with scram-client &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3324"&gt;PR #3324&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Clearing thisRow and rowBuffer on close() of ResultSet &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3383"&gt;Issue #3383&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3384"&gt;PR #3384&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Package was renamed to maven-bundle-plugin &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3382"&gt;PR #3382&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: As of version 18 the RULE privilege has been removed &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3378"&gt;PR #3378&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: use buffered inputstream to create GSSInputStream &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3373"&gt;PR #3373&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: get rid of 8.4, 9.0 pg versions and use &amp;gt;= jdk version 17 &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3372"&gt;PR #3372&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;Changed docker-compose version and renamed script file in instructions to match the real file name &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3363"&gt;PR #3363&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test:Do not assume &amp;ldquo;test&amp;rdquo; database in DatabaseMetaDataTransactionIsolationTest &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3364"&gt;PR #3364&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;try to categorize dependencies &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3362"&gt;PR #3362&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Commits by author&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.7.4 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-08-22-42.7.4-release/</link><pubDate>Thu, 22 Aug 2024 08:00:00 -0400</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-08-22-42.7.4-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="added" class="self-link"&gt;Added &lt;a class="header-link" href="#added"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;chore: SCRAM dependency to 3.1 and support channel binding &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3188"&gt;PR #3188&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Add PostgreSQL 15, 16, and 17beta1 to CI tests &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3299"&gt;PR #3299&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Update to 17beta3 &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3308"&gt;PR #3308&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Implement direct SSL ALPN connections &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3252"&gt;PR #3252&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;translation: Add Korean translation file &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3276"&gt;PR #3276&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: PgInterval ignores case for represented interval string &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3344"&gt;PR #3344&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;perf: Avoid extra copies when receiving int4 and int2 in PGStream &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3295"&gt;PR #3295&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Add support for Infinity::numeric values in ResultSet.getObject &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3304"&gt;PR #3304&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Ensure order of results for getDouble &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3301"&gt;PR #3301&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;perf: Replace BufferedOutputStream with unsynchronized PgBufferedOutputStream, allow configuring different Java and SO_SNDBUF buffer sizes &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3248"&gt;PR #3248&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Fix SSL tests &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3260"&gt;PR #3260&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Support bytea in preferQueryMode=simple &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3243"&gt;PR #3243&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Fix #3234 - Return -1 as update count for stored procedure calls &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3235"&gt;PR #3235&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Fix #3224 - conversion for TIME &amp;lsquo;24:00&amp;rsquo; to LocalTime breaks in binary-mode &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3225"&gt;PR #3225&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;perf: Speed up getDate by parsing bytes instead of String &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3141"&gt;PR #3141&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: support PreparedStatement.setBlob(1, Blob) and PreparedStatement.setClob(1, Clob) for lobs that return -1 for length &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3136"&gt;PR #3136&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Validates resultset Params in PGStatement constructor. uses assertThro… &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3171"&gt;PR #3171&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Validates resultset parameters &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3167"&gt;PR #3167&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: Replace greater to with greater than &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3315"&gt;PR #3315&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: Clarify binaryTransfer and prepareThreshold &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3338"&gt;PR #3338&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: use.md, typo &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3314"&gt;PR #3314&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Use docker v2 which changes docker-compose to docker compose &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3339"&gt;#3339&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;refactor: Merge PgPreparedStatement#setBinaryStream int and long methods &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3165"&gt;PR #3165&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Test both binaryMode=true,false when creating connections in DatabaseMetaDataTest &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3231"&gt;PR #3231&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: Fixed typos in all source code and documentations &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3242"&gt;PR #3242&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Remove self-hosted runner &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3227"&gt;PR #3227&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: Add cancelSignalTimeout in README &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3190"&gt;PR #3190&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: Document READ_ONLY_MODE in README &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3175"&gt;PR #3175&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Test for +/- infinity double values &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3294"&gt;PR #3294&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;test: Switch localhost and auth-test around for test-gss &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3343"&gt;PR #3343&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;ul&gt;
+&lt;li&gt;fix: remove preDescribe from internalExecuteBatch &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2883"&gt;PR 2883&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="deprecated" class="self-link"&gt;Deprecated &lt;a class="header-link" href="#deprecated"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;test: Deprecate all PostgreSQL versions older than 9.1 &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3335"&gt;PR #3335&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Commits by author&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.7.3 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-14-42.7.3-release/</link><pubDate>Thu, 14 Mar 2024 14:51:00 -0400</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-14-42.7.3-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="changed" class="self-link"&gt;Changed &lt;a class="header-link" href="#changed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;chore: gradle config enforces 17+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3147"&gt;PR #3147&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: boolean types not handled in SimpleQuery mode &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3146"&gt;PR #3146&lt;/a&gt;
+
+*make sure we handle boolean types in simple query mode
+&lt;ul&gt;
+&lt;li&gt;support uuid as well&lt;/li&gt;
+&lt;li&gt;handle all well known types in text mode and change &lt;code&gt;else if&lt;/code&gt; to &lt;code&gt;switch&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: released new versions of 42.2.29, 42.3.10, 42.4.5, 42.5.6, 42.6.2 to deal with &lt;code&gt;NoSuchMethodError on ByteBuffer#position&lt;/code&gt; when running on Java 8&lt;/li&gt;
+&lt;li&gt;fix: Fix 2 changelog entry titles &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3142"&gt;PR #3142&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Commits by author&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.4.5 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.4.5-release/</link><pubDate>Wed, 13 Mar 2024 15:43:00 -0400</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.4.5-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Fix: Due to building the release using Java 17 version 42.4.4, would throw an exception &lt;code&gt;NoSuchMethodError on ByteBuffer#position&lt;/code&gt; When Running on Java 8&lt;/li&gt;
+&lt;li&gt;Fix: In SimpleQuery mode &lt;code&gt;SimpleParameterList&lt;/code&gt; did not support type casting for all well known types.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.3.10 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.3.10-release/</link><pubDate>Wed, 13 Mar 2024 15:42:00 -0400</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.3.10-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Fix: Due to building the release using Java 17 version 42.3.9, would throw an exception &lt;code&gt;NoSuchMethodError on ByteBuffer#position&lt;/code&gt; When Running on Java 8&lt;/li&gt;
+&lt;li&gt;Fix: In SimpleQuery mode &lt;code&gt;SimpleParameterList&lt;/code&gt; did not support type casting for all well known types.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.2.29 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.2.29-release/</link><pubDate>Wed, 13 Mar 2024 15:32:00 -0400</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.2.29-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Fix: Due to building the release using Java 17 version 42.2.28, would throw an exception &lt;code&gt;NoSuchMethodError on ByteBuffer#position&lt;/code&gt; When Running on Java 8&lt;/li&gt;
+&lt;li&gt;Fix: In SimpleQuery mode &lt;code&gt;SimpleParameterList&lt;/code&gt; did not support type casting for all well known types.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.5.6 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.5.6-release/</link><pubDate>Wed, 13 Mar 2024 08:23:00 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.5.6-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Fix: Due to building the release using Java 17 version 42.5.5, would throw an exception &lt;code&gt;NoSuchMethodError on ByteBuffer#position&lt;/code&gt; When Running on Java 8&lt;/li&gt;
+&lt;li&gt;Fix: In SimpleQuery mode &lt;code&gt;SimpleParameterList&lt;/code&gt; did not support type casting for all well known types.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.6.2 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.6.2-release/</link><pubDate>Wed, 13 Mar 2024 08:23:00 -0400</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-03-13-42.6.2-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Fix: Due to building the release using Java 17 version 42.6.1, would throw an exception &lt;code&gt;NoSuchMethodError on ByteBuffer#position&lt;/code&gt; When Running on Java 8&lt;/li&gt;
+&lt;li&gt;Fix: In SimpleQuery mode &lt;code&gt;SimpleParameterList&lt;/code&gt; did not support type casting for all well known types.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.2.28 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.2.28-release/</link><pubDate>Wed, 21 Feb 2024 08:23:00 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.2.28-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="security" class="self-link"&gt;Security &lt;a class="header-link" href="#security"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;security: SQL Injection via line comment generation, it is possible in &lt;code&gt;SimpleQuery&lt;/code&gt; mode to generate a line comment by having a placeholder for a numeric with a &lt;code&gt;-&lt;/code&gt;
+such as &lt;code&gt;-?&lt;/code&gt;. There must be second placeholder for a string immediately after. Setting the parameter to a -ve value creates a line comment.
+This has been fixed in this version fixes &lt;a href="https://www.cve.org/CVERecord?id=CVE-2024-1597"&gt;CVE-2024-1597&lt;/a&gt;
+. Reported by &lt;a href="https://github.com/paul-gerste-sonarsource"&gt;Paul Gerste&lt;/a&gt;
+. See the &lt;a href="https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-24rp-q3w6-vc56"&gt;security advisory&lt;/a&gt;
+ for more details. This has been fixed in versions 42.7.2, 42.6.1 42.5.5, 42.4.4, 42.3.9, 42.2.28.jre7. See the security advisory for work arounds.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.3.9 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.3.9-release/</link><pubDate>Wed, 21 Feb 2024 08:23:00 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.3.9-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="security" class="self-link"&gt;Security &lt;a class="header-link" href="#security"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;security: SQL Injection via line comment generation, it is possible in &lt;code&gt;SimpleQuery&lt;/code&gt; mode to generate a line comment by having a placeholder for a numeric with a &lt;code&gt;-&lt;/code&gt;
+such as &lt;code&gt;-?&lt;/code&gt;. There must be second placeholder for a string immediately after. Setting the parameter to a -ve value creates a line comment.
+This has been fixed in this version fixes &lt;a href="https://www.cve.org/CVERecord?id=CVE-2024-1597"&gt;CVE-2024-1597&lt;/a&gt;
+. Reported by &lt;a href="https://github.com/paul-gerste-sonarsource"&gt;Paul Gerste&lt;/a&gt;
+. See the &lt;a href="https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-24rp-q3w6-vc56"&gt;security advisory&lt;/a&gt;
+ for more details. This has been fixed in versions 42.7.2, 42.6.1 42.5.5, 42.4.4, 42.3.9, 42.2.28.jre7. See the security advisory for work arounds.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.4.4 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.4.4-release/</link><pubDate>Wed, 21 Feb 2024 08:23:00 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.4.4-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="security" class="self-link"&gt;Security &lt;a class="header-link" href="#security"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;security: SQL Injection via line comment generation, it is possible in &lt;code&gt;SimpleQuery&lt;/code&gt; mode to generate a line comment by having a placeholder for a numeric with a &lt;code&gt;-&lt;/code&gt;
+such as &lt;code&gt;-?&lt;/code&gt;. There must be second placeholder for a string immediately after. Setting the parameter to a -ve value creates a line comment.
+This has been fixed in this version fixes &lt;a href="https://www.cve.org/CVERecord?id=CVE-2024-1597"&gt;CVE-2024-1597&lt;/a&gt;
+. Reported by &lt;a href="https://github.com/paul-gerste-sonarsource"&gt;Paul Gerste&lt;/a&gt;
+. See the &lt;a href="https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-24rp-q3w6-vc56"&gt;security advisory&lt;/a&gt;
+ for more details. This has been fixed in versions 42.7.2, 42.6.1 42.5.5, 42.4.4, 42.3.9, 42.2.28.jre7. See the security advisory for work arounds.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.5.5 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.5.5-release/</link><pubDate>Wed, 21 Feb 2024 08:23:00 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.5.5-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="security" class="self-link"&gt;Security &lt;a class="header-link" href="#security"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;security: SQL Injection via line comment generation, it is possible in &lt;code&gt;SimpleQuery&lt;/code&gt; mode to generate a line comment by having a placeholder for a numeric with a &lt;code&gt;-&lt;/code&gt;
+such as &lt;code&gt;-?&lt;/code&gt;. There must be second placeholder for a string immediately after. Setting the parameter to a -ve value creates a line comment.
+This has been fixed in this version fixes &lt;a href="https://www.cve.org/CVERecord?id=CVE-2024-1597"&gt;CVE-2024-1597&lt;/a&gt;
+. Reported by &lt;a href="https://github.com/paul-gerste-sonarsource"&gt;Paul Gerste&lt;/a&gt;
+. See the &lt;a href="https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-24rp-q3w6-vc56"&gt;security advisory&lt;/a&gt;
+ for more details. This has been fixed in versions 42.7.2, 42.6.1 42.5.5, 42.4.4, 42.3.9, 42.2.28.jre7. See the security advisory for work arounds.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.6.1 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.6.1-release/</link><pubDate>Wed, 21 Feb 2024 08:23:00 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.6.1-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="security" class="self-link"&gt;Security &lt;a class="header-link" href="#security"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;security: SQL Injection via line comment generation, it is possible in &lt;code&gt;SimpleQuery&lt;/code&gt; mode to generate a line comment by having a placeholder for a numeric with a &lt;code&gt;-&lt;/code&gt;
+such as &lt;code&gt;-?&lt;/code&gt;. There must be second placeholder for a string immediately after. Setting the parameter to a -ve value creates a line comment.
+This has been fixed in this version fixes &lt;a href="https://www.cve.org/CVERecord?id=CVE-2024-1597"&gt;CVE-2024-1597&lt;/a&gt;
+. Reported by &lt;a href="https://github.com/paul-gerste-sonarsource"&gt;Paul Gerste&lt;/a&gt;
+. See the &lt;a href="https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-24rp-q3w6-vc56"&gt;security advisory&lt;/a&gt;
+ for more details. This has been fixed in versions 42.7.2, 42.6.1 42.5.5, 42.4.4, 42.3.9, 42.2.28.jre7. See the security advisory for work arounds.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.7.2 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.7.2-release/</link><pubDate>Wed, 21 Feb 2024 08:23:00 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2024-02-21-42.7.2-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="security" class="self-link"&gt;Security &lt;a class="header-link" href="#security"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;security: SQL Injection via line comment generation, it is possible in &lt;code&gt;SimpleQuery&lt;/code&gt; mode to generate a line comment by having a placeholder for a numeric with a &lt;code&gt;-&lt;/code&gt;
+such as &lt;code&gt;-?&lt;/code&gt;. There must be second placeholder for a string immediately after. Setting the parameter to a -ve value creates a line comment.
+This has been fixed in this version fixes &lt;a href="https://www.cve.org/CVERecord?id=CVE-2024-1597"&gt;CVE-2024-1597&lt;/a&gt;
+. Reported by &lt;a href="https://github.com/paul-gerste-sonarsource"&gt;Paul Gerste&lt;/a&gt;
+. See the &lt;a href="https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-24rp-q3w6-vc56"&gt;security advisory&lt;/a&gt;
+ for more details. This has been fixed in versions 42.7.2, 42.6.1 42.5.5, 42.4.4, 42.3.9, 42.2.28.jre7. See the security advisory for work arounds.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="changed" class="self-link"&gt;Changed &lt;a class="header-link" href="#changed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: Use simple query for isValid. Using Extended query sends two messages checkConnectionQuery was never ever set or used, removed &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3101"&gt;PR #3101&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;perf: Avoid autoboxing bind indexes &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/1244"&gt;PR #1244&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;refactor: Document that encodePassword will zero out the password array, and remove driver&amp;rsquo;s default encodePassword &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3084"&gt;PR #3084&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="added" class="self-link"&gt;Added &lt;a class="header-link" href="#added"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;feat: Add PasswordUtil for encrypting passwords client side &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3082"&gt;PR #3082&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Commits by author&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.7.1 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-12-06-42.7.1-release/</link><pubDate>Wed, 06 Dec 2023 00:34:33 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-12-06-42.7.1-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="changed" class="self-link"&gt;Changed &lt;a class="header-link" href="#changed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;perf: improve performance of PreparedStatement.setBlob, BlobInputStream, and BlobOutputStream with dynamic buffer sizing &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3044"&gt;PR #3044&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: Apply connectTimeout before SSLSocket.startHandshake to avoid infinite wait in case the connection is broken &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3040"&gt;PR #3040&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: support waffle-jna 2.x and 3.x by using reflective approach for ManagedSecBufferDesc &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2720"&gt;PR #2720&lt;/a&gt;
+ Fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2720"&gt;Issue #2690&lt;/a&gt;
+.&lt;/li&gt;
+&lt;li&gt;fix: NoSuchMethodError on ByteBuffer#position When Running on Java 8 when accessing arrays, fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3014"&gt;Issue #3014&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;Revert &amp;ldquo;&lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2925"&gt;PR #2925&lt;/a&gt;
+ Use canonical DateStyle name&amp;rdquo; &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3035"&gt;PR #3035&lt;/a&gt;
+
+Fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3008"&gt;Issue #3008&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;Revert &amp;ldquo;&lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2973"&gt;PR ##2973&lt;/a&gt;
+ feat: support SET statements combining with other queries with semicolon in PreparedStatement&amp;rdquo; &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3010"&gt;PR #3010&lt;/a&gt;
+
+Fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3007"&gt;Issue #3007&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: avoid timezone conversions when sending LocalDateTime to the database &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/3010"&gt;#2852&lt;/a&gt;
+ Fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/1390"&gt;Issue #1390&lt;/a&gt;
+
+,&lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2850"&gt;Issue #2850&lt;/a&gt;
+
+Closes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/1391"&gt;Issue #1391&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.7.0 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-11-20-42.7.0-release/</link><pubDate>Mon, 20 Nov 2023 08:09:33 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-11-20-42.7.0-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="known-issues" class="self-link"&gt;Known Issues &lt;a class="header-link" href="#known-issues"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Fixes issues introduced in 42.7.0:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;NoSuchMethodError on ByteBuffer#position When Running on Java 8 when accessing arrays, issue &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3014"&gt;https://github.com/pgjdbc/pgjdbc/issues/3014&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;SET followed by SHOW in one statement returns wrong result, issue &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3007"&gt;https://github.com/pgjdbc/pgjdbc/issues/3007&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;42.7.0 updated &lt;code&gt;DateStyle&lt;/code&gt; from &lt;code&gt;ISO&lt;/code&gt; to &lt;code&gt;ISO, MDY&lt;/code&gt; (it aligns with PostgreSQL defaults), and it will return the
+wrong results when server uses non-default &lt;code&gt;DateStyle&lt;/code&gt; (see &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/3008"&gt;https://github.com/pgjdbc/pgjdbc/issues/3008&lt;/a&gt;
+)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="changed" class="self-link"&gt;Changed &lt;a class="header-link" href="#changed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: Deprecate for removal PGPoint.setLocation(java.awt.Point) to cut dependency to &lt;code&gt;java.desktop&lt;/code&gt; module. &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2967"&gt;PR #2967&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;feat: return all catalogs for getCatalogs metadata query closes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2949"&gt;ISSUE #2949&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2953"&gt;PR #2953&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;feat: support SET statements combining with other queries with semicolon in PreparedStatement &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2973"&gt;PR ##2973&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;chore: add styleCheck Gradle task to report style violations &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2980"&gt;PR #2980&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Include currentXid in &amp;ldquo;Error rolling back prepared transaction&amp;rdquo; exception message &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2978"&gt;PR #2978&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: add varbit as a basic type inside the TypeInfoCache &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2960"&gt;PR #2960&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Fix failing tests for version 16. &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2962"&gt;PR #2962&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: allow setting arrays with ANSI type name &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2952"&gt;PR #2952&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;feat: Use KeepAlive to confirm LSNs &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2941"&gt;PR #2941&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: put double &amp;rsquo; around log parameter &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2936"&gt;PR #2936&lt;/a&gt;
+ fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2935"&gt;ISSUE #2935&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Fix Issue #2928 number of ports not equal to number of servers in datasource &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2929"&gt;PR #2929&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Use canonical DateStyle name (#2925) fixes &lt;a href="https://github.com/pgbouncer/pgbouncer/issues/776"&gt;pgbouncer issue&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Method getFastLong should be able to parse all longs &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2881"&gt;PR #2881&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;docs: Fix typos in info.html &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2860"&gt;PR #2860&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: Return correct default from PgDatabaseMetaData.getDefaultTransactionIsolation &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2992"&gt;PR #2992&lt;/a&gt;
+ fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2991"&gt;Issue #2991&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.6.0 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-03-17-42.6.0-release/</link><pubDate>Fri, 17 Mar 2023 15:34:34 -0400</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-03-17-42.6.0-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;fix: use &lt;code&gt;PhantomReferences&lt;/code&gt; instead of &lt;code&gt;Object.finalize()&lt;/code&gt; to track Connection leaks &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2847"&gt;PR #2847&lt;/a&gt;
+&lt;br&gt;
+The change replaces all uses of Object.finalize() with PhantomReferences.
+The leaked resources (Connections) are tracked in a helper thread that is active as long as
+there are connections in use. By default, the thread keeps running for 30 seconds after all
+the connections are released. The timeout is set with pgjdbc.config.cleanup.thread.ttl system property.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;refactor:(loom) replace the usages of synchronized with ReentrantLock &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2635"&gt;PR #2635&lt;/a&gt;
+
+Fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/1951"&gt;Issue #1951&lt;/a&gt;
+&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.5.4 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-02-16-42.5.4-release/</link><pubDate>Thu, 16 Feb 2023 08:21:02 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-02-16-42.5.4-release/</guid><description>&lt;p&gt;&lt;strong&gt;Notable changes&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: fix &lt;code&gt;testGetSQLTypeQueryCache&lt;/code&gt; by searching for xid type. We used to search for box type but it is now cached. xid is not cached, this nuance is required for the test.\&lt;/li&gt;
+&lt;li&gt;fix &lt;code&gt;OidValueCorrectnessTest&lt;/code&gt; BOX_ARRAY OID, by adding BOX_ARRAY to the &lt;code&gt;oidTypeName&lt;/code&gt; map [PR #2810]((&lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2810"&gt;https://github.com/pgjdbc/pgjdbc/pull/2810&lt;/a&gt;
+)&lt;/li&gt;
+&lt;li&gt;fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2804"&gt;Issue #2804&lt;/a&gt;
+.\&lt;/li&gt;
+&lt;li&gt;fix: Make sure that github CI runs tests on all &lt;a href="%28https://github.com/pgjdbc/pgjdbc/pull/2809%29"&gt;PRs #2809&lt;/a&gt;
+.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.5.3 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-02-03-42.5.3-release/</link><pubDate>Fri, 03 Feb 2023 08:24:49 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-02-03-42.5.3-release/</guid><description>&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: Add box to TypeInfoCache, fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2746"&gt;Issue #2746&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2747"&gt;PR #2747&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;fix: regression in PgResultSet LONG_MIN copy and paste error fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2748"&gt;Issue #2748&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2749"&gt;PR#2749&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.5.2 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-01-31-42.5.2-release/</link><pubDate>Tue, 31 Jan 2023 14:30:44 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2023-01-31-42.5.2-release/</guid><description>&lt;h3 id="changed" class="self-link"&gt;Changed &lt;a class="header-link" href="#changed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;regression: This release has 2 known regressions which make it unusable see the notes in 42.5.3. We advise people not to use 42.5.2.&lt;/li&gt;
+&lt;li&gt;docs: specify that timeouts are in seconds and there is a maximum. Housekeeping on some tests fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2671"&gt;#Issue 2671&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2686"&gt;PR #2686&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;docs: clarify binaryTransfer and add it to README &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2698"&gt;PR# 2698&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;docs: Document the need to encode reserved characters in the connection URL &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2700"&gt;PR #2700&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;feat: Define binary transfer for custom types dynamically/automatically fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2554"&gt;Issue #2554&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2556"&gt;PR #2556&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="added" class="self-link"&gt;Added &lt;a class="header-link" href="#added"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: added gssResponseTimeout as part of &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2687"&gt;PR #2687&lt;/a&gt;
+ to make sure we don&amp;rsquo;t wait forever on a GSS RESPONSE&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: Ensure case of XML tags in Maven snippet is correct &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2682"&gt;PR #2682&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;fix: Make sure socket is closed if an exception is thrown in createSocket fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2684"&gt;Issue #2684&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2685"&gt;PR #2685&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;fix: Apply patch from &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2683"&gt;Issue #2683&lt;/a&gt;
+ to fix hanging ssl connections &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2687"&gt;PR #2687&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;fix: binary conversion of (very) long numeric values (longer than 4 * 2^15 digits) &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2697"&gt;PR #2697&lt;/a&gt;
+ fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2695"&gt;Issue #2695&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;minor: enhance readability connection of startup params &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2785"&gt;PR #2705&lt;/a&gt;
+\&lt;/li&gt;
+&lt;li&gt;fix: improve thread safety of PgResultSet#getTimestamp &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2726"&gt;PR #2726&lt;/a&gt;
+ fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2723"&gt;Issue #2723&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>PostgreSQL JDBC Driver 42.5.1 Released</title><link>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2022-11-23-42.5.1-release/</link><pubDate>Wed, 23 Nov 2022 10:14:47 -0500</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/changelogs/2022-11-23-42.5.1-release/</guid><description>&lt;h3 id="security" class="self-link"&gt;Security &lt;a class="header-link" href="#security"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;security: StreamWrapper spills to disk if setText, or setBytea sends very large Strings or arrays to the server. createTempFile creates a file which can be read by other users on unix like systems (Not macos).&lt;br&gt;
+This has been fixed in this version fixes CVE-2022-41946 see the &lt;a href="https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-562r-vg33-8x8h"&gt;security advisory&lt;/a&gt;
+ for more details.&lt;br&gt;
+Reported by &lt;a href="https://github.com/JLLeitschuh"&gt;Jonathan Leitschuh&lt;/a&gt;
+&lt;br&gt;
+This has been fixed in versions 42.5.1, 42.4.3 42.3.8, 42.2.27.jre7.&lt;br&gt;
+&lt;strong&gt;Note&lt;/strong&gt; there is no fix for 42.2.26.jre6. See the security advisory for work arounds.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="fixed" class="self-link"&gt;Fixed &lt;a class="header-link" href="#fixed"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;fix: make sure we select array_in from pg_catalog to avoid duplicate array_in functions fixes &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2548"&gt;#Issue 2548&lt;/a&gt;
+ &lt;a href="https://github.com/pgjdbc/pgjdbc/issues/2552"&gt;PR #2552&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;fix: binary decoding of bool values &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2640"&gt;PR #2640&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;perf: improve performance of PgResultSet getByte/getShort/getInt/getLong for float-typed columns &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2634"&gt;PR #2634&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: fix various spelling errors &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2592"&gt;PR #2592&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;chore: Feature/urlparser improve URLParser &lt;a href="https://github.com/pgjdbc/pgjdbc/pull/2592"&gt;PR #2641&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>

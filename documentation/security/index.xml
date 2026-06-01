@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Security on pgJDBC</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/security/</link><description>Recent content in Security on pgJDBC</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 19 Jun 2022 22:46:55 +0530</lastBuildDate><atom:link href="https://vlsi.github.io/pgjdbc-pr4088/documentation/security/index.xml" rel="self" type="application/rss+xml"/><item><title>Using SSL</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/security/ssl-tls/</link><pubDate>Sun, 19 Jun 2022 22:46:55 +0530</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/security/ssl-tls/</guid><description>&lt;p&gt;Configuring the PostgreSQL® server for SSL is covered in the &lt;a href="https://www.postgresql.org/docs/current/ssl-tcp.html"&gt;main documentation&lt;/a&gt;
+, so it will not be repeated here. There are also instructions in the source &lt;a href="https://github.com/pgjdbc/pgjdbc/tree/master/certdir"&gt;certdir&lt;/a&gt;
+
+Before trying to access your SSL enabled server from Java, make sure
+you can get to it via &lt;strong&gt;psql&lt;/strong&gt;. You should see output like the following
+if you have established a SSL connection.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;$ ./bin/psql -h localhost -U postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;psql &lt;span class="o"&gt;(&lt;/span&gt;14.5&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;SSL connection &lt;span class="o"&gt;(&lt;/span&gt;protocol: TLSv1.2, cipher: ECDHE-RSA-AES256-GCM-SHA384, bits: 256, compression: off&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Type &lt;span class="s2"&gt;&amp;#34;help&amp;#34;&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; help.
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;postgres&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="c1"&gt;#&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="custom-sslsocketfactory" class="self-link"&gt;Custom SSLSocketFactory &lt;a class="header-link" href="#custom-sslsocketfactory"&gt;
+ &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+ style="fill: #0093AF;"&gt;
+ &lt;path
+ d="M8.465 11.293c1.133-1.133 3.109-1.133 4.242 0l.707.707 1.414-1.414-.707-.707c-.943-.944-2.199-1.465-3.535-1.465s-2.592.521-3.535 1.465L4.929 12a5.008 5.008 0 0 0 0 7.071 4.983 4.983 0 0 0 3.535 1.462A4.982 4.982 0 0 0 12 19.071l.707-.707-1.414-1.414-.707.707a3.007 3.007 0 0 1-4.243 0 3.005 3.005 0 0 1 0-4.243l2.122-2.121z"&gt;
+ &lt;/path&gt;
+ &lt;path
+ d="m12 4.929-.707.707 1.414 1.414.707-.707a3.007 3.007 0 0 1 4.243 0 3.005 3.005 0 0 1 0 4.243l-2.122 2.121c-1.133 1.133-3.109 1.133-4.242 0L10.586 12l-1.414 1.414.707.707c.943.944 2.199 1.465 3.535 1.465s2.592-.521 3.535-1.465L19.071 12a5.008 5.008 0 0 0 0-7.071 5.006 5.006 0 0 0-7.071 0z"&gt;
+ &lt;/path&gt;
+ &lt;/svg&gt;
+ &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;PostgreSQL® provides a way for developers to customize how an SSL connection is established. This may be used to provide
+a custom certificate source or other extensions by allowing the developer to create their own &lt;code&gt;SSLContext&lt;/code&gt; instance.
+The connection URL parameters &lt;code&gt;sslfactory&lt;/code&gt; allow the user to specify which custom class to use for creating the
+&lt;code&gt;SSLSocketFactory&lt;/code&gt; . The class name specified by &lt;code&gt;sslfactory&lt;/code&gt; must extend &lt;code&gt;javax.net.ssl.SSLSocketFactory&lt;/code&gt; and be
+available to the driver&amp;rsquo;s classloader.&lt;/p&gt;</description></item></channel></rss>

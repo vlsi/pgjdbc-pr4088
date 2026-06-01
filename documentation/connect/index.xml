@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Connect on pgJDBC</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/</link><description>Recent content in Connect on pgJDBC</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 19 Jun 2022 22:46:55 +0530</lastBuildDate><atom:link href="https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/index.xml" rel="self" type="application/rss+xml"/><item><title>Connection Pools and Data Sources</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/datasource/</link><pubDate>Sun, 19 Jun 2022 22:46:55 +0530</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/datasource/</guid><description>&lt;p&gt;JDBC 2 introduced standard connection pooling features in an add-on API known as the JDBC 2.0 Optional Package
+(also known as the JDBC 2.0 Standard Extension). These features have since been included in the core JDBC 3 API.&lt;/p&gt;
+&lt;p&gt;The JDBC API provides a client and a server interface for connection pooling. The client interface is &lt;code&gt;javax.sql.DataSource&lt;/code&gt;,
+which is what application code will typically use to acquire a pooled database connection. The server interface is
+&lt;code&gt;javax.sql.ConnectionPoolDataSource&lt;/code&gt; , which is how most application servers will interface with the PostgreSQL® JDBC driver.&lt;/p&gt;</description></item><item><title>Connecting to the Database</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/url-syntax/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/url-syntax/</guid><description>&lt;p&gt;With JDBC, a database is represented by a URL (Uniform Resource Locator). With PostgreSQL®, this takes one of the following forms:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;jdbc:postgresql:database&lt;/li&gt;
+&lt;li&gt;jdbc:postgresql:/&lt;/li&gt;
+&lt;li&gt;jdbc:postgresql://host/database&lt;/li&gt;
+&lt;li&gt;jdbc:postgresql://host/&lt;/li&gt;
+&lt;li&gt;jdbc:postgresql://host:port/database&lt;/li&gt;
+&lt;li&gt;jdbc:postgresql://host:port/&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The parameters have the following meanings:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;host&lt;/code&gt;&lt;/strong&gt; = The host name of the server. Defaults to &lt;code&gt;localhost&lt;/code&gt; . To specify an IPv6 address your must enclose the &lt;code&gt;host&lt;/code&gt; parameter with square brackets, for example: &lt;code&gt;jdbc:postgresql://[::1]:5740/accounting&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;port&lt;/code&gt;&lt;/strong&gt; = The port number the server is listening on. Defaults to the PostgreSQL® standard port number (5432).&lt;/p&gt;</description></item><item><title>Connection Fail-over</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/failover/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/failover/</guid><description>&lt;p&gt;To support simple connection fail-over it is possible to define multiple endpoints (host and port pairs) in the connection
+url separated by commas. The driver will try once to connect to each of them in order until the connection succeeds.
+If none succeeds a normal connection exception is thrown.&lt;/p&gt;
+&lt;p&gt;The syntax for the connection url is: &lt;code&gt;jdbc:postgresql://host1:port1,host2:port2/database&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;The simple connection fail-over is useful when running against a high availability postgres installation that has identical
+data on each node. For example streaming replication postgres or postgres-xc cluster.&lt;/p&gt;</description></item><item><title>Unix sockets</title><link>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/unix-sockets/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://vlsi.github.io/pgjdbc-pr4088/documentation/connect/unix-sockets/</guid><description>&lt;p&gt;By adding junixsocket you can obtain a socket factory that works with the driver.
+Code can be found &lt;a href="https://github.com/kohlschutter/junixsocket"&gt;here&lt;/a&gt;
+ and instructions
+&lt;a href="https://kohlschutter.github.io/junixsocket/dependency.html"&gt;here&lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;Dependencies for junixsocket are :&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-xml" data-lang="xml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;&amp;lt;dependency&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;lt;groupId&amp;gt;&lt;/span&gt;com.kohlschutter.junixsocket&lt;span class="nt"&gt;&amp;lt;/groupId&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;lt;artifactId&amp;gt;&lt;/span&gt;junixsocket-core&lt;span class="nt"&gt;&amp;lt;/artifactId&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;lt;version&amp;gt;&lt;/span&gt;2.5.1&lt;span class="nt"&gt;&amp;lt;/version&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;&amp;lt;/dependency&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Simply add &lt;code&gt;?socketFactory=org.newsclub.net.unix.AFUNIXSocketFactory$FactoryArg&amp;amp;socketFactoryArg=[path-to-the-unix-socket]&lt;/code&gt;
+to the connection URL.&lt;/p&gt;
+&lt;p&gt;For many distros the default path is /var/run/postgresql/.s.PGSQL.5432&lt;/p&gt;</description></item></channel></rss>
